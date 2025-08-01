@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Independence Day</title>
+    <style>
+        /* General Styling */
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* Responsive Container */
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            border-radius: 15px;
+            background: rgba(0, 0, 0, 0.7);
+            box-shadow: 0 0 25px rgba(0, 128, 0, 0.8), 0 0 40px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Animated Flag Image */
+        .flag-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            border: 3px solid #006600;
+            box-shadow: 0 0 20px #fff;
+        }
+
+        /* Glowing Headline */
+        .glowing-headline {
+            font-size: 2.5em;
+            color: #fff;
+            text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #00ff00, 0 0 40px #00ff00, 0 0 50px #00ff00, 0 0 60px #00ff00, 0 0 70px #00ff00;
+            animation: glow 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #00ff00, 0 0 40px #00ff00, 0 0 50px #00ff00, 0 0 60px #00ff00, 0 0 70px #00ff00;
+            }
+            to {
+                text-shadow: 0 0 20px #fff, 0 0 30px #4dff4d, 0 0 40px #4dff4d, 0 0 50px #4dff4d, 0 0 60px #4dff4d, 0 0 70px #4dff4d, 0 0 80px #4dff4d;
+            }
+        }
+
+        /* Input and Button Styling */
+        .input-name {
+            padding: 12px;
+            width: 80%;
+            max-width: 300px;
+            border-radius: 25px;
+            border: 2px solid #00ff00;
+            background: #333;
+            color: #fff;
+            font-size: 1em;
+            margin-top: 20px;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+        }
+
+        .ok-button {
+            padding: 12px 25px;
+            border-radius: 25px;
+            border: none;
+            background-color: #00ff00;
+            color: #000;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .ok-button:hover {
+            background-color: #fff;
+            box-shadow: 0 0 15px #00ff00;
+        }
+
+        /* Share Link and Button */
+        #shareableLink {
+            margin-top: 20px;
+            word-wrap: break-word;
+            background: #222;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        
+        #shareBtn {
+            display: none; /* Initially hidden */
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: #25D366;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        #shareBtn:hover {
+            background-color: #128C7E;
+        }
+        
+        #shareBtn img {
+            width: 20px;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+
+        /* Fireworks Animation */
+        .firework-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            opacity: 1;
+            animation: firework-explode 1.2s forwards;
+        }
+
+        @keyframes firework-explode {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(30);
+                opacity: 0;
+            }
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 480px) {
+            .glowing-headline {
+                font-size: 1.8em;
+            }
+            .input-name, .ok-button {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img src="https://i.pinimg.com/736x/f8/c7/27/f8c72753e1a03e125741e57937012975.jpg" alt="Animated Pakistan Flag with Quaid-e-Azam" class="flag-image">
+        
+        <h1 id="headline" class="glowing-headline">HAPPY INDEPENDENCE DAY</h1>
+        
+        <p>Enter your name to share your greetings:</p>
+        <input type="text" id="nameInput" class="input-name" placeholder="Your Name">
+        <br>
+        <button id="generateBtn" class="ok-button">OK</button>
+        
+        <div id="shareableLink"></div>
+        <a id="shareBtn" href="#" target="_blank">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp Logo"> Share on WhatsApp
+        </a>
+    </div>
+
+    <div class="firework-container" id="firework-container"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const headline = document.getElementById('headline');
+            const nameInput = document.getElementById('nameInput');
+            const generateBtn = document.getElementById('generateBtn');
+            const shareableLinkContainer = document.getElementById('shareableLink');
+            const shareBtn = document.getElementById('shareBtn');
+            const fireworkContainer = document.getElementById('firework-container');
+
+            // 1. Check for 'from' query parameter and update headline
+            const urlParams = new URLSearchParams(window.location.search);
+            const fromName = urlParams.get('from');
+            if (fromName) {
+                headline.textContent = `Happy Independence Day from ${decodeURIComponent(fromName)}`;
+            }
+
+            // 2. Handle "OK" button click
+            generateBtn.addEventListener('click', () => {
+                const name = nameInput.value.trim();
+                if (name) {
+                    const baseUrl = window.location.href.split('?')[0];
+                    const shareableLink = `${baseUrl}?from=${encodeURIComponent(name)}`;
+                    
+                    // Display the link
+                    shareableLinkContainer.innerHTML = `Your shareable link: <br><strong>${shareableLink}</strong>`;
+                    
+                    // Generate WhatsApp share link
+                    const whatsappMessage = `Check out this Independence Day greeting from ${name}! ${shareableLink}`;
+                    const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(whatsappMessage)}`;
+                    
+                    shareBtn.href = whatsappUrl;
+                    shareBtn.style.display = 'inline-block'; // Show the button
+
+                    // Use Web Share API if available
+                    shareBtn.onclick = (e) => {
+                        e.preventDefault();
+                        if (navigator.share) {
+                            navigator.share({
+                                title: 'Independence Day Greeting',
+                                text: `Check out this Independence Day greeting from ${name}!`,
+                                url: shareableLink,
+                            }).catch(console.error);
+                        } else {
+                            window.open(whatsappUrl, '_blank');
+                        }
+                    };
+                } else {
+                    alert('Please enter your name!');
+                }
+            });
+            
+            // 3. Fireworks effect
+            function createFirework() {
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+                
+                const colors = ['#ff0', '#0f0', '#f00', '#0ff', '#f0f', '#fff'];
+                firework.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                firework.style.left = `${Math.random() * 100}vw`;
+                firework.style.top = `${Math.random() * 100}vh`;
+
+                fireworkContainer.appendChild(firework);
+
+                // Remove the firework element after the animation ends
+                setTimeout(() => {
+                    firework.remove();
+                }, 1200);
+            }
+
+            // Trigger fireworks on load and then every 3 seconds
+            createFirework(); 
+            setInterval(createFirework, 3000);
+        });
+    </script>
+</body>
+</html>
